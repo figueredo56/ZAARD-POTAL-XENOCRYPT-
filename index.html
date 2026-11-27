@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ZAARD XENOCRYPT — Terminal de Movimiento | ZARD · PANGA · ZYM · ZARED</title>
+
+    <meta name="theme-color" content="#05020e">
+    <link rel="icon" type="image/png" href="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png">
+
+    <style>
+        :root {
+            --bg-void: #04020a;
+            --panel-bg: rgba(13, 7, 29, 0.92);
+            --panel-border: rgba(148, 163, 184, 0.22);
+            --cyan: #22d3ee;
+            --purple: #c084fc;
+            --gold: #f59e0b;
+            --orange: #ff6b1a;
+            --emerald: #34d399;
+            --rose: #fb7185;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 18% 12%, rgba(34, 211, 238, 0.16), transparent 48%),
+                radial-gradient(circle at 82% 18%, rgba(255, 107, 26, 0.16), transparent 50%),
+                radial-gradient(circle at 50% 85%, rgba(192, 132, 252, 0.15), transparent 55%),
+                linear-gradient(180deg, #070316 0%, #030109 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Canvas de energía y partículas */
+        #energyCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* BIENVENIDA FLOTANTE */
+        .welcome-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: radial-gradient(circle at 50% 42%, rgba(34, 211, 238, 0.16), rgba(4, 2, 10, 0.94) 68%);
+            backdrop-filter: blur(7px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+        }
+
+        .welcome-overlay.hide {
+            opacity: 0;
+            transform: scale(1.04);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .welcome-float {
+            position: relative;
+            z-index: 3;
+            max-width: 560px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 16px;
+            animation: floatSlow 3.5s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatSlow {
+            0% { transform: translateY(-5px); }
+            100% { transform: translateY(5px); }
+        }
+
+        .welcome-ring {
+            width: 175px;
+            height: 175px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--cyan), var(--orange), #fde047, var(--purple));
+            box-shadow: 0 0 36px rgba(34, 211, 238, 0.7), 0 0 60px rgba(255, 107, 26, 0.38);
+        }
+
+        .welcome-ring img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .welcome-kicker {
+            font-size: 0.75rem;
+            font-weight: 900;
+            letter-spacing: 1.6px;
+            color: #67e8f9;
+            text-transform: uppercase;
+        }
+
+        .welcome-heading {
+            font-size: clamp(1.5rem, 5vw, 2.25rem);
+            font-weight: 900;
+            line-height: 1.15;
+            background: linear-gradient(90deg, #67e8f9, #fde047, #fb923c, #e9d5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-copy {
+            font-size: clamp(0.9rem, 3.4vw, 1.05rem);
+            color: #cbd5e1;
+            line-height: 1.5;
+            max-width: 490px;
+        }
+
+        .btn-launch {
+            margin-top: 6px;
+            padding: 13px 32px;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 0.92rem;
+            font-weight: 900;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: #031116;
+            background: linear-gradient(90deg, #22d3ee, #34d399, #fde047);
+            box-shadow: 0 0 28px rgba(34, 211, 238, 0.72);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-launch:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 0 38px rgba(34, 211, 238, 0.95);
+        }
+
+        /* ENVOLTORIO PRINCIPAL */
+        .terminal-wrap {
+            position: relative;
+            z-index: 4;
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 14px 12px 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .terminal-wrap {
+                padding: 18px 20px 56px;
+                gap: 20px;
+            }
+        }
+
+        /* BARRA SUPERIOR */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 16px;
+            background: rgba(14, 7, 32, 0.9);
+            border: 1px solid rgba(34, 211, 238, 0.35);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(10px);
+        }
+
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--cyan);
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.6);
+        }
+
+        .brand-title {
+            font-size: 1rem;
+            font-weight: 900;
+            letter-spacing: 0.7px;
+            color: #f8fafc;
+        }
+
+        .brand-sub {
+            font-size: 0.72rem;
+            color: #94a3b8;
+            letter-spacing: 0.5px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #6ee7b7;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(52, 211, 153, 0.45);
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #34d399;
+            box-shadow: 0 0 10px #34d399;
+            animation: pulseDot 1.3s infinite alternate;
+        }
+
+        @keyframes pulseDot {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.3); opacity: 1; }
+        }
+
+        .btn-mini {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(192, 132, 252, 0.45);
+            background: rgba(30, 14, 62, 0.85);
+            color: #e9d5ff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-mini:hover {
+            border-color: var(--cyan);
+            color: #67e8f9;
+        }
+
+        /* PESTAÑAS SUPERIORES */
+        .tabs-bar {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+            background: rgba(11, 6, 25, 0.88);
+            padding: 8px;
+            border-radius: 16px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        @media (max-width: 600px) {
+            .tabs-bar {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .tab-btn {
+            padding: 10px 8px;
+            border-radius: 11px;
+            border: 1px solid transparent;
+            background: rgba(22, 12, 46, 0.75);
+            color: #cbd5e1;
+            font-size: 0.78rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            color: #ffffff;
+            border-color: rgba(34, 211, 238, 0.4);
+        }
+
+        .tab-btn.active[data-tab="ALL"] {
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.25), rgba(192, 132, 252, 0.25));
+            border-color: var(--cyan);
+            color: #67e8f9;
+            box-shadow: 0 0 18px rgba(34, 211, 238, 0.28);
+        }
+        .tab-btn.active[data-tab="ZARD"] {
+            background: rgba(255, 107, 26, 0.22);
+            border-color: var(--orange);
+            color: #fdba74;
+            box-shadow: 0 0 18px rgba(255, 107, 26, 0.3);
+        }
+        .tab-btn.active[data-tab="PANGA"] {
+            background: rgba(34, 211, 238, 0.22);
+            border-color: var(--cyan);
+            color: #67e8f9;
+            box-shadow: 0 0 18px rgba(34, 211, 238, 0.3);
+        }
+        .tab-btn.active[data-tab="ZYM"] {
+            background: rgba(192, 132, 252, 0.22);
+            border-color: var(--purple);
+            color: #e9d5ff;
+            box-shadow: 0 0 18px rgba(192, 132, 252, 0.3);
+        }
+        .tab-btn.active[data-tab="ZARED"] {
+            background: rgba(245, 158, 11, 0.22);
+            border-color: var(--gold);
+            color: #fcd34d;
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.3);
+        }
+
+        /* CUADRÍCULA CENTRAL: 2 ARRIBA Y 2 ABAJO */
+        .tokens-matrix {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            width: 100%;
+        }
+
+        @media (max-width: 720px) {
+            .tokens-matrix {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tokens-matrix.single-focus {
+            grid-template-columns: minmax(0, 1fr);
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .token-card {
+            background: var(--panel-bg);
+            border-radius: 20px;
+            padding: 16px;
+            border: 1.5px solid var(--panel-border);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .token-card.hidden-card {
+            display: none;
+        }
+
+        .token-card[data-token="ZARD"] {
+            border-color: rgba(255, 107, 26, 0.55);
+            box-shadow: 0 0 28px rgba(255, 107, 26, 0.16);
+        }
+        .token-card[data-token="PANGA"] {
+            border-color: rgba(34, 211, 238, 0.55);
+            box-shadow: 0 0 28px rgba(34, 211, 238, 0.16);
+        }
+        .token-card[data-token="ZYM"] {
+            border-color: rgba(192, 132, 252, 0.55);
+            box-shadow: 0 0 28px rgba(192, 132, 252, 0.16);
+        }
+        .token-card[data-token="ZARED"] {
+            border-color: rgba(245, 158, 11, 0.55);
+            box-shadow: 0 0 28px rgba(245, 158, 11, 0.16);
+        }
+
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .token-symbol {
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+        }
+
+        .token-role {
+            font-size: 0.76rem;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        .delta-pill {
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .delta-up {
+            color: #6ee7b7;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(52, 211, 153, 0.45);
+        }
+
+        .delta-down {
+            color: #fda4af;
+            background: rgba(244, 63, 94, 0.16);
+            border: 1px solid rgba(251, 113, 133, 0.45);
+        }
+
+        /* LECTURA DE MOVIMIENTO (CANVAS DE PULSO) */
+        .pulse-stage {
+            width: 100%;
+            height: 118px;
+            border-radius: 14px;
+            background: rgba(5, 3, 14, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .pulse-stage canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* MÉTRICAS RÁPIDAS */
+        .metrics-strip {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .metric-box {
+            background: rgba(9, 5, 22, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            border-radius: 11px;
+            padding: 8px 9px;
+        }
+
+        .metric-label {
+            font-size: 0.66rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .metric-val {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #f8fafc;
+            margin-top: 2px;
+        }
+
+        /* MENSAJE WOW DE CADA TOKEN */
+        .wow-banner {
+            border-radius: 13px;
+            padding: 10px 12px;
+            font-size: 0.82rem;
+            line-height: 1.42;
+            background: rgba(20, 10, 44, 0.9);
+            border-left: 3px solid var(--cyan);
+            color: #e2e8f0;
+        }
+
+        .token-card[data-token="ZARD"] .wow-banner { border-left-color: var(--orange); }
+        .token-card[data-token="PANGA"] .wow-banner { border-left-color: var(--cyan); }
+        .token-card[data-token="ZYM"] .wow-banner { border-left-color: var(--purple); }
+        .token-card[data-token="ZARED"] .wow-banner { border-left-color: var(--gold); }
+
+        .wow-tag {
+            font-weight: 900;
+            font-size: 0.72rem;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .token-card[data-token="ZARD"] .wow-tag { color: #fdba74; }
+        .token-card[data-token="PANGA"] .wow-tag { color: #67e8f9; }
+        .token-card[data-token="ZYM"] .wow-tag { color: #e9d5ff; }
+        .token-card[data-token="ZARED"] .wow-tag { color: #fcd34d; }
+
+        /* PIE DE TARJETA CON CONTRATO Y ENLACE */
+        .card-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding-top: 4px;
+            border-top: 1px solid rgba(148, 163, 184, 0.12);
+            font-size: 0.72rem;
+            color: #94a3b8;
+        }
+
+        .contract-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 210px;
+            color: #cbd5e1;
+        }
+
+        .bsc-link {
+            color: #67e8f9;
+            text-decoration: none;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .bsc-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="energyCanvas"></canvas>
+
+    <!-- BIENVENIDA FLOTANTE -->
+    <div class="welcome-overlay" id="welcomeOverlay">
+        <div class="welcome-float">
+            <div class="welcome-ring">
+                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="ZAARD INNOVATION">
+            </div>
+            <div class="welcome-kicker">XENOCRYPT // ZAARD INNOVATION TELEMETRY</div>
+            <h1 class="welcome-heading">LECTOR DE MOVIMIENTO ZAARD</h1>
+            <p class="welcome-copy">
+                Lectura de impulso, liquidez y pulso en tiempo vivo para <strong>ZARD</strong>, <strong>PANGA</strong>, <strong>ZYM</strong> y <strong>ZARED</strong> sobre BNB Smart Chain.
+            </p>
+            <button class="btn-launch" onclick="closeWelcome()">ENTRAR A LA TERMINAL</button>
+        </div>
+    </div>
+
+    <div class="terminal-wrap">
+
+        <!-- BARRA SUPERIOR -->
+        <header class="topbar">
+            <div class="brand-left">
+                <img class="brand-avatar" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="Logo">
+                <div>
+                    <div class="brand-title">ZAARD MOTION TERMINAL</div>
+                    <div class="brand-sub">BNB SMART CHAIN · 4-TOKEN MATRIX</div>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="live-badge"><span class="live-dot"></span> <span id="syncStatus">TELEMETRÍA ACTIVA</span></div>
+                <button class="btn-mini" onclick="refreshMarketData()">↻ Sincronizar</button>
+                <button class="btn-mini" onclick="openWelcome()">✦ Bienvenida</button>
+            </div>
+        </header>
+
+        <!-- PESTAÑAS ARRIBA -->
+        <nav class="tabs-bar" role="tablist" aria-label="Selector de tokens">
+            <button class="tab-btn active" data-tab="ALL" onclick="selectTab('ALL')">⚡ LOS 4 TOKENS</button>
+            <button class="tab-btn" data-tab="ZARD" onclick="selectTab('ZARD')">🔥 ZARD</button>
+            <button class="tab-btn" data-tab="PANGA" onclick="selectTab('PANGA')">💎 PANGA</button>
+            <button class="tab-btn" data-tab="ZYM" onclick="selectTab('ZYM')">🌀 ZYM</button>
+            <button class="tab-btn" data-tab="ZARED" onclick="selectTab('ZARED')">👑 ZARED</button>
+        </nav>
+
+        <!-- CUADRÍCULA CENTRAL (2 ARRIBA Y 2 ABAJO) -->
+        <main class="tokens-matrix" id="tokensMatrix">
+
+            <!-- 1. ZARD -->
+            <article class="token-card" data-token="ZARD">
+                <div class="card-head">
+                    <div>
+                        <div class="token-symbol" style="color:#fdba74;">🔥 ZARD</div>
+                        <div class="token-role">Núcleo Fénix · Impulso Principal del Ecosistema</div>
+                    </div>
+                    <span class="delta-pill delta-up" id="delta-ZARD">+0.00%</span>
+                </div>
+
+                <div class="pulse-stage">
+                    <canvas id="wave-ZARD"></canvas>
+                </div>
+
+                <div class="metrics-strip">
+                    <div class="metric-box">
+                        <div class="metric-label">Precio</div>
+                        <div class="metric-val" id="price-ZARD">$--</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-label">Liquidez</div>
+                        <div class="metric-val" id="liq-ZARD">$--</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-label">Vol. 24h</div>
+                        <div class="metric-val" id="vol-ZARD">$--</div>
+                    </div>
+                </div>
+
+                <div class="wow-banner">
+                    <span class="wow-tag">✦ CHISPA WOW · ZARD</span>
+                    Forjado en el fuego del Fénix: ZARD es el latido central que enciende la tracción del ecosistema y marca el ritmo de expansión cuando el mercado despierta.
+                </div>
+
+                <div class="card-foot">
+                    <span class="contract-code" title="0xE2879d1172215E728472D7827586bd2796aFA3fB">0xE287...A3fB</span>
+                    <a class="bsc-link" href="https://bscscan.com/token/0xE2879d1172215E728472D7827586bd2796aFA3fB" target="_blank">BscScan ↗</a>
+                </div>
+            </article>
+
+            <!-- 2. PANGA -->
+            <article class="token-card" data-token="PANGA">
+                <div class="card-head">
+                    <div>
+                        <div class="token-symbol" style="color:#67e8f9;">💎 PANGA</div>
+                        <div class="token-role">Fuerza Motriz · Identidad y Empuje Colectivo</div>
+                    </div>
+                    <span class="delta-pill delta-up" id="delta-PANGA">+0.00%</span>
+                </div>
+
+                <div class="pulse-stage">
+                    <canvas id="wave-PANGA"></canvas>
+                </div>
+
+                <div class="metrics-strip">
+                    <div class="metric-box">
+                        <div class="metric-label">Precio</div>
+                        <div class="metric-val" id="price-PANGA">$--</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-label">Liquidez</div>
+                        <div class="metric-val" id="liq-PANGA">$--</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-label">Vol. 24h</div>
+                        <div class="metric-val" id="vol-PANGA">$--</div>
+                    </div>
+                </div>
+
+                <div class="wow-banner">
+                    <span class="wow-tag">✦ CHISPA WOW · PANGA</span>
+                    PANGA es la garra que da vida y carácter al proyecto: pura convicción, movimiento imparable y vínculo directo con la comunidad que sostiene el ecosistema.
+                </div>
+
+                <div class="card-foot">
+                    <span class="contract-code" title="0x72faa326fa27a920a351f04e7abcbc4de522cea4">0x72fa...cea4</span>
+                    <a class="bsc-link" href="https://bscscan.com/token/0x72faa326fa27a920a351f04e7abcbc4de522cea4" target="_blank">BscScan ↗</a>
+                </div>
+            </article>
+
+            <!-- 3. ZYM -->
+            <article class="token-card" data-token="ZYM">
+                <div class="card-head">
+                    <div>
+                        <div class="token-symbol" style="color:#e9d5ff;">🌀 ZYM</div>
+                        <div class="token-role">Dinámica Cuántica · Aceleración y Flujo</div>
+                    </div>
+                    <span class="delta-pill delta-up" id="delta-ZYM">+0.00%</span>
+                </div>
+
+                <div class="pulse-stage">
+                    <canvas id="wave-ZYM"></canvas>
+                </div>
+
+                <div class="metrics-strip">
+                    <div class="metric-box">
+                        <div class="metric-label">Precio</div>
+                        <div class="metric-val" id="price-ZYM">$--</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-label">Liquidez</div>
+                        <div class="metric-val" id="liq-ZYM">$--</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-label">Vol. 24h</div>
+                        <div class="metric-val" id="vol-ZYM">$--</div>
+                    </div>
+                </div>
+
+                <div class="wow-banner">
+                    <span class="wow-tag">✦ CHISPA WOW · ZYM</span>
+                    ZYM opera como un vórtice de energía cinética: capta los giros rápidos del flujo y aporta agilidad, reflejos y chispa táctica al balance de los cuatro tokens.
+                </div>
+
+                <div class="card-foot">
+                    <span class="contract-code" title="0x3984bd80e73777f2e790892435338d032b987bc7">0x3984...7bc7</span>
+                    <a class="bsc-link" href="https://bscscan.com/token/0x3984bd80e73777f2e790892435338d032b987bc7" target="_blank">BscScan ↗</a>
+                </div>
+            </article>
+
+            <!-- 4. ZARED -->
+            <article class="token-card" data-token="ZARED">
+                <div class="card-head">
+                    <div>
+                        <div class="token-symbol" style="color:#fcd34d;">👑 ZARED</div>
+                        <div class="token-role">Ancla Estratégica · Estabilidad y Respaldo</div>
+                    </div>
+                    <span class="delta-pill delta-up" id="delta-ZARED">+0.00%</span>
+                </div>
+
+                <div class="pulse-stage">
+                    <canvas id="wave-ZARED"></canvas>
+                </div>
+
+                <div class="metrics-strip">
+                    <div class="metric-box">
+                        <div class="metric-label">Precio</div>
+                        <div class="metric-val" id="price-ZARED">$--</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-label">Liquidez</div>
+                        <div class="metric-val" id="liq-ZARED">$--</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-label">Vol. 24h</div>
+                        <div class="metric-val" id="vol-ZARED">$--</div>
+                    </div>
+                </div>
+
+                <div class="wow-banner">
+                    <span class="wow-tag">✦ CHISPA WOW · ZARED</span>
+                    ZARED representa la gravedad y el dominio sereno del sistema: equilibra las mareas del mercado y da peso estructural para que todo el ecosistema avance firme.
+                </div>
+
+                <div class="card-foot">
+                    <span class="contract-code" title="0xfc2aca08fc64e51793c32e9088fc43a57d39690e">0xfc2a...690e</span>
+                    <a class="bsc-link" href="https://bscscan.com/token/0xfc2aca08fc64e51793c32e9088fc43a57d39690e" target="_blank">BscScan ↗</a>
+                </div>
+            </article>
+
+        </main>
+    </div>
+
+    <script>
+        const TOKENS = {
+            ZARD: {
+                address: "0xE2879d1172215E728472D7827586bd2796aFA3fB",
+                color: "#ff6b1a",
+                glow: "rgba(255, 107, 26, 0.35)",
+                energy: 1.25
+            },
+            PANGA: {
+                address: "0x72faa326fa27a920a351f04e7abcbc4de522cea4",
+                color: "#22d3ee",
+                glow: "rgba(34, 211, 238, 0.35)",
+                energy: 1.15
+            },
+            ZYM: {
+                address: "0x3984bd80e73777f2e790892435338d032b987bc7",
+                color: "#c084fc",
+                glow: "rgba(192, 132, 252, 0.35)",
+                energy: 1.35
+            },
+            ZARED: {
+                address: "0xfc2aca08fc64e51793c32e9088fc43a57d39690e",
+                color: "#f59e0b",
+                glow: "rgba(245, 158, 11, 0.35)",
+                energy: 1.05
+            }
+        };
+
+        // Bienvenida flotante
+        const welcomeEl = document.getElementById("welcomeOverlay");
+        function closeWelcome() { welcomeEl.classList.add("hide"); }
+        function openWelcome() { welcomeEl.classList.remove("hide"); }
+
+        // Pestañas arriba
+        function selectTab(tabKey) {
+            document.querySelectorAll(".tab-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.tab === tabKey);
+            });
+
+            const matrix = document.getElementById("tokensMatrix");
+            const cards = document.querySelectorAll(".token-card");
+
+            if (tabKey === "ALL") {
+                matrix.classList.remove("single-focus");
+                cards.forEach(c => c.classList.remove("hidden-card"));
+            } else {
+                matrix.classList.add("single-focus");
+                cards.forEach(c => {
+                    c.classList.toggle("hidden-card", c.dataset.token !== tabKey);
+                });
+            }
+            resizeWaveCanvases();
+        }
+
+        // Formateadores
+        function fmtUsd(num) {
+            if (!num || isNaN(num)) return "$0.00";
+            if (num < 0.0001) return "$" + num.toExponential(2);
+            if (num < 1) return "$" + num.toFixed(6);
+            return "$" + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function fmtCompact(num) {
+            if (!num || isNaN(num)) return "$0";
+            return "$" + Number(num).toLocaleString("en-US", { notation: "compact", maximumFractionDigits: 2 });
+        }
+
+        // Consulta en vivo desde DexScreener
+        async function refreshMarketData() {
+            const statusEl = document.getElementById("syncStatus");
+            statusEl.textContent = "SINCRONIZANDO...";
+
+            const addrs = Object.values(TOKENS).map(t => t.address).join(",");
+            try {
+                const res = await fetch(`https://api.dexscreener.com/latest/dex/tokens/${addrs}`);
+                const data = await res.json();
+                const pairs = Array.isArray(data.pairs) ? data.pairs : [];
+
+                Object.keys(TOKENS).forEach(sym => {
+                    const addrLower = TOKENS[sym].address.toLowerCase();
+                    const matching = pairs
+                        .filter(p => p.baseToken && p.baseToken.address && p.baseToken.address.toLowerCase() === addrLower)
+                        .sort((a, b) => ((b.liquidity && b.liquidity.usd) || 0) - ((a.liquidity && a.liquidity.usd) || 0));
+
+                    const topPair = matching[0];
+                    const priceEl = document.getElementById(`price-${sym}`);
+                    const liqEl = document.getElementById(`liq-${sym}`);
+                    const volEl = document.getElementById(`vol-${sym}`);
+                    const deltaEl = document.getElementById(`delta-${sym}`);
+
+                    if (topPair) {
+                        const price = parseFloat(topPair.priceUsd || 0);
+                        const liq = parseFloat((topPair.liquidity && topPair.liquidity.usd) || 0);
+                        const vol = parseFloat((topPair.volume && topPair.volume.h24) || 0);
+                        const chg = parseFloat((topPair.priceChange && topPair.priceChange.h24) || 0);
+
+                        priceEl.textContent = fmtUsd(price);
+                        liqEl.textContent = fmtCompact(liq);
+                        volEl.textContent = fmtCompact(vol);
+
+                        const sign = chg >= 0 ? "+" : "";
+                        deltaEl.textContent = `${sign}${chg.toFixed(2)}%`;
+                        deltaEl.className = "delta-pill " + (chg >= 0 ? "delta-up" : "delta-down");
+
+                        TOKENS[sym].energy = Math.min(2.2, Math.max(0.75, 1 + Math.abs(chg) / 25 + (vol > 0 ? 0.25 : 0)));
+                    } else {
+                        priceEl.textContent = "ON-CHAIN";
+                        liqEl.textContent = "BSC POOL";
+                        volEl.textContent = "LISTO";
+                        deltaEl.textContent = "0.00%";
+                        deltaEl.className = "delta-pill delta-up";
+                    }
+                });
+
+                statusEl.textContent = "TELEMETRÍA EN VIVO";
+            } catch (err) {
+                statusEl.textContent = "MODO PULSO LOCAL";
+            }
+        }
+
+        refreshMarketData();
+        setInterval(refreshMarketData, 20000);
+
+        // Ondas de movimiento en cada tarjeta
+        const waveCanvases = {};
+        function resizeWaveCanvases() {
+            Object.keys(TOKENS).forEach(sym => {
+                const c = document.getElementById(`wave-${sym}`);
+                if (!c || c.offsetParent === null) return;
+                const rect = c.getBoundingClientRect();
+                c.width = Math.max(10, Math.floor(rect.width * (window.devicePixelRatio || 1)));
+                c.height = Math.max(10, Math.floor(rect.height * (window.devicePixelRatio || 1)));
+                waveCanvases[sym] = c;
+            });
+        }
+        window.addEventListener("resize", resizeWaveCanvases);
+        setTimeout(resizeWaveCanvases, 120);
+
+        // Fondo de energía
+        const bgCanvas = document.getElementById("energyCanvas");
+        const bgCtx = bgCanvas.getContext("2d");
+        let bgW = 0, bgH = 0;
+        const stars = [];
+
+        function resizeBg() {
+            bgW = bgCanvas.width = window.innerWidth;
+            bgH = bgCanvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeBg);
+        resizeBg();
+
+        for (let i = 0; i < 45; i++) {
+            stars.push({
+                x: Math.random() * 2000,
+                y: Math.random() * 2000,
+                r: Math.random() * 2 + 0.6,
+                vy: -(Math.random() * 0.9 + 0.3),
+                alpha: Math.random() * 0.45 + 0.12
+            });
+        }
+
+        let phase = 0;
+        function renderLoop() {
+            phase += 0.045;
+
+            // Fondo sutil
+            bgCtx.clearRect(0, 0, bgW, bgH);
+            for (const s of stars) {
+                s.y += s.vy;
+                if (s.y < -10) { s.y = bgH + 10; s.x = Math.random() * bgW; }
+                bgCtx.save();
+                bgCtx.globalAlpha = s.alpha;
+                bgCtx.fillStyle = "#67e8f9";
+                bgCtx.beginPath();
+                bgCtx.arc(s.x % bgW, s.y, s.r, 0, Math.PI * 2);
+                bgCtx.fill();
+                bgCtx.restore();
+            }
+
+            // Ondas de movimiento por token
+            Object.keys(TOKENS).forEach((sym, idx) => {
+                const c = waveCanvases[sym];
+                if (!c || c.offsetParent === null) return;
+                const wctx = c.getContext("2d");
+                const w = c.width;
+                const h = c.height;
+                const cfg = TOKENS[sym];
+
+                wctx.clearRect(0, 0, w, h);
+
+                // Rejilla suave
+                wctx.strokeStyle = "rgba(148, 163, 184, 0.08)";
+                wctx.lineWidth = 1;
+                wctx.beginPath();
+                wctx.moveTo(0, h * 0.5);
+                wctx.lineTo(w, h * 0.5);
+                wctx.stroke();
+
+                // Curva de movimiento
+                wctx.save();
+                wctx.beginPath();
+                const amp = (h * 0.22) * Math.min(1.5, cfg.energy);
+                const midY = h * 0.52;
+                for (let x = 0; x <= w; x += 4) {
+                    const nx = (x / w) * Math.PI * 4;
+                    const y = midY
+                        + Math.sin(nx + phase * cfg.energy + idx) * amp
+                        + Math.cos(nx * 2.1 - phase * 1.4) * (amp * 0.38);
+                    if (x === 0) wctx.moveTo(x, y);
+                    else wctx.lineTo(x, y);
+                }
+
+                wctx.strokeStyle = cfg.color;
+                wctx.lineWidth = 2.6;
+                wctx.shadowColor = cfg.color;
+                wctx.shadowBlur = 14;
+                wctx.stroke();
+
+                // Relleno degradado bajo la onda
+                wctx.lineTo(w, h);
+                wctx.lineTo(0, h);
+                wctx.closePath();
+                const grad = wctx.createLinearGradient(0, 0, 0, h);
+                grad.addColorStop(0, cfg.glow);
+                grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+                wctx.fillStyle = grad;
+                wctx.fill();
+                wctx.restore();
+            });
+
+            requestAnimationFrame(renderLoop);
+        }
+
+        renderLoop();
+    </script>
+</body>
+</html>
