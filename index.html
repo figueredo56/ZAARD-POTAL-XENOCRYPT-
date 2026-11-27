@@ -5,21 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ZAARD QUANTUM MATRIX | XENOCRYPT Motion & Verification Terminal</title>
 
-    <meta name="description" content="Terminal de movimiento, libro de órdenes, pares BNB/BTC/USD y verificación para ZARD, PANGA, ZYM y ZARED.">
+    <meta name="description" content="Terminal de movimiento, pares BNB/BTC/USD, libro de órdenes, calculadora y verificación para ZARD, PANGA, ZYM y ZARED.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="ZAARD QUANTUM MATRIX | XENOCRYPT">
     <meta property="og:description" content="Consola de movimiento, órdenes, conversión BNB/BTC/USD y verificación para ZARD, PANGA, ZYM y ZARED.">
-    <meta property="og:image" content="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png">
+    <meta property="og:image" content="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png">
 
     <meta name="theme-color" content="#04020b">
-    <link rel="icon" type="image/png" href="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png">
-    <link rel="apple-touch-icon" href="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png">
+    <link rel="icon" type="image/png" href="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png">
+    <link rel="apple-touch-icon" href="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png">
 
     <style>
         :root {
             --void: #030108;
             --hud-bg: rgba(11, 6, 26, 0.94);
-            --hud-subbg: rgba(7, 3, 19, 0.95);
+            --hud-subbg: rgba(7, 3, 19, 0.96);
             --zard-c: #ff6b1a;
             --panga-c: #22d3ee;
             --zym-c: #c084fc;
@@ -40,9 +40,9 @@
 
         body {
             background:
-                radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.16), transparent 45%),
-                radial-gradient(circle at 85% 15%, rgba(255, 107, 26, 0.16), transparent 45%),
-                radial-gradient(circle at 50% 65%, rgba(192, 132, 252, 0.14), transparent 55%),
+                radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.18), transparent 45%),
+                radial-gradient(circle at 85% 15%, rgba(255, 107, 26, 0.18), transparent 45%),
+                radial-gradient(circle at 50% 65%, rgba(192, 132, 252, 0.16), transparent 55%),
                 linear-gradient(180deg, #070316 0%, #030109 100%);
             color: var(--text-main);
             min-height: 100vh;
@@ -53,9 +53,9 @@
             position: fixed;
             inset: 0;
             background-image:
-                linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(192, 132, 252, 0.04) 1px, transparent 1px);
-            background-size: 36px 36px;
+                linear-gradient(rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(192, 132, 252, 0.045) 1px, transparent 1px);
+            background-size: 34px 34px;
             pointer-events: none;
             z-index: 0;
         }
@@ -69,12 +69,43 @@
             z-index: 1;
         }
 
-        /* BIENVENIDA FLOTANTE ÉPICA */
+        /* Rayos eléctricos y chispas en el espacio */
+        .lightning-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .bolt-streak {
+            position: absolute;
+            width: 2.5px;
+            height: 130px;
+            background: linear-gradient(180deg, transparent, #22d3ee, #ffffff, #ff6b1a, #c084fc, transparent);
+            filter: drop-shadow(0 0 10px #22d3ee) drop-shadow(0 0 22px #ff6b1a);
+            opacity: 0;
+            animation: boltZap 2.5s infinite ease-in-out;
+        }
+
+        .bolt-streak.z1 { top: 6%; left: 3%; transform: rotate(22deg); animation-delay: 0s; }
+        .bolt-streak.z2 { top: 24%; right: 3%; height: 140px; transform: rotate(-25deg); animation-delay: 0.7s; }
+        .bolt-streak.z3 { top: 56%; left: 2%; height: 115px; transform: rotate(15deg); animation-delay: 1.3s; }
+        .bolt-streak.z4 { bottom: 12%; right: 3%; height: 125px; transform: rotate(-19deg); animation-delay: 1.9s; }
+
+        @keyframes boltZap {
+            0%, 74%, 100% { opacity: 0; }
+            78% { opacity: 1; }
+            82% { opacity: 0.2; }
+            87% { opacity: 1; }
+        }
+
+        /* BIENVENIDA FLOTANTE */
         .welcome-screen {
             position: fixed;
             inset: 0;
             z-index: 95;
-            background: radial-gradient(circle at 50% 45%, rgba(34, 211, 238, 0.16), rgba(3, 1, 8, 0.94) 66%, rgba(2, 1, 6, 0.98) 100%);
+            background: radial-gradient(circle at 50% 45%, rgba(34, 211, 238, 0.18), rgba(3, 1, 8, 0.94) 66%, rgba(2, 1, 6, 0.98) 100%);
             backdrop-filter: blur(8px);
             display: flex;
             align-items: center;
@@ -110,8 +141,8 @@
 
         .welcome-halo-wrap {
             position: relative;
-            width: 215px;
-            height: 215px;
+            width: 220px;
+            height: 220px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -121,9 +152,9 @@
             position: absolute;
             inset: 0;
             border-radius: 50%;
-            border: 2px dashed rgba(34, 211, 238, 0.65);
-            animation: spinRing 11s linear infinite;
-            box-shadow: 0 0 28px rgba(34, 211, 238, 0.35), inset 0 0 24px rgba(255, 107, 26, 0.25);
+            border: 2px dashed rgba(34, 211, 238, 0.7);
+            animation: spinRing 10s linear infinite;
+            box-shadow: 0 0 30px rgba(34, 211, 238, 0.4), inset 0 0 26px rgba(255, 107, 26, 0.3);
         }
 
         @keyframes spinRing {
@@ -136,14 +167,14 @@
             height: 84%;
             border-radius: 50%;
             object-fit: cover;
-            border: 3px solid rgba(255, 255, 255, 0.85);
-            box-shadow: 0 0 38px rgba(34, 211, 238, 0.8), 0 0 60px rgba(255, 107, 26, 0.45);
+            border: 3px solid rgba(255, 255, 255, 0.88);
+            box-shadow: 0 0 40px rgba(34, 211, 238, 0.85), 0 0 65px rgba(255, 107, 26, 0.5);
             position: relative;
             z-index: 2;
         }
 
         .welcome-title {
-            font-size: clamp(1.6rem, 5.8vw, 2.5rem);
+            font-size: clamp(1.6rem, 5.8vw, 2.55rem);
             font-weight: 900;
             line-height: 1.12;
             background: linear-gradient(90deg, #67e8f9, #fde047, #fb923c, #e9d5ff);
@@ -170,7 +201,7 @@
             text-transform: uppercase;
             color: #031216;
             background: linear-gradient(90deg, #22d3ee, #34d399, #fde047);
-            box-shadow: 0 0 32px rgba(34, 211, 238, 0.8);
+            box-shadow: 0 0 32px rgba(34, 211, 238, 0.82);
         }
 
         /* CONSOLA PRINCIPAL */
@@ -178,7 +209,7 @@
             position: relative;
             z-index: 4;
             width: 100%;
-            max-width: 1380px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 12px 10px 64px;
             display: flex;
@@ -214,11 +245,12 @@
         }
 
         .hud-logo {
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid var(--panga-c);
+            box-shadow: 0 0 16px rgba(34, 211, 238, 0.55);
         }
 
         .hud-name {
@@ -329,12 +361,12 @@
         /* NÚCLEO CUÁNTICO + COMPARATIVA BNB / BTC / USD */
         .quantum-core-panel {
             background: var(--hud-bg);
-            border: 1.5px solid rgba(34, 211, 238, 0.35);
+            border: 1.5px solid rgba(34, 211, 238, 0.4);
             border-radius: 20px;
             padding: 14px;
-            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.72), inset 0 0 36px rgba(109, 40, 217, 0.16);
             display: grid;
-            grid-template-columns: 1.25fr 1fr;
+            grid-template-columns: 1.3fr 1fr;
             gap: 14px;
             align-items: stretch;
         }
@@ -348,10 +380,10 @@
         .core-canvas-wrap {
             position: relative;
             width: 100%;
-            height: 230px;
+            height: 245px;
             border-radius: 14px;
-            background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.13), rgba(4, 2, 12, 0.97) 72%);
-            border: 1px solid rgba(148, 163, 184, 0.2);
+            background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.15), rgba(4, 2, 12, 0.98) 72%);
+            border: 1px solid rgba(34, 211, 238, 0.28);
             overflow: hidden;
         }
 
@@ -369,10 +401,10 @@
             font-weight: 900;
             letter-spacing: 0.8px;
             color: #67e8f9;
-            background: rgba(6, 12, 28, 0.85);
+            background: rgba(6, 12, 28, 0.88);
             padding: 4px 10px;
             border-radius: 999px;
-            border: 1px solid rgba(34, 211, 238, 0.35);
+            border: 1px solid rgba(34, 211, 238, 0.4);
         }
 
         .core-side-col {
@@ -445,7 +477,7 @@
 
         .pulse-tape {
             background: var(--hud-subbg);
-            border: 1px solid rgba(192, 132, 252, 0.28);
+            border: 1px solid rgba(192, 132, 252, 0.32);
             border-radius: 12px;
             padding: 8px 11px;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -472,7 +504,7 @@
 
         .quad-tokens.focused-mode {
             grid-template-columns: minmax(0, 1fr);
-            max-width: 960px;
+            max-width: 1040px;
             margin: 0 auto;
         }
 
@@ -480,8 +512,8 @@
             background: var(--hud-bg);
             border-radius: 20px;
             padding: 14px;
-            border: 1.5px solid rgba(148, 163, 184, 0.22);
-            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.68);
+            border: 1.5px solid rgba(148, 163, 184, 0.24);
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.7);
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -493,10 +525,10 @@
             display: none;
         }
 
-        .q-card[data-sym="ZARD"] { border-color: rgba(255, 107, 26, 0.58); }
-        .q-card[data-sym="PANGA"] { border-color: rgba(34, 211, 238, 0.58); }
-        .q-card[data-sym="ZYM"] { border-color: rgba(192, 132, 252, 0.58); }
-        .q-card[data-sym="ZARED"] { border-color: rgba(245, 158, 11, 0.58); }
+        .q-card[data-sym="ZARD"] { border-color: rgba(255, 107, 26, 0.62); box-shadow: 0 0 28px rgba(255, 107, 26, 0.14); }
+        .q-card[data-sym="PANGA"] { border-color: rgba(34, 211, 238, 0.62); box-shadow: 0 0 28px rgba(34, 211, 238, 0.14); }
+        .q-card[data-sym="ZYM"] { border-color: rgba(192, 132, 252, 0.62); box-shadow: 0 0 28px rgba(192, 132, 252, 0.14); }
+        .q-card[data-sym="ZARED"] { border-color: rgba(245, 158, 11, 0.62); box-shadow: 0 0 28px rgba(245, 158, 11, 0.14); }
 
         .q-header {
             display: flex;
@@ -512,11 +544,12 @@
         }
 
         .q-thumb {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
             object-fit: cover;
-            border: 1.5px solid rgba(255, 255, 255, 0.24);
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
         }
 
         .q-title {
@@ -549,13 +582,13 @@
             border: 1px solid rgba(251, 113, 133, 0.45);
         }
 
-        /* FLUJO MÁS COMPACTO (CON ESTELAS Y PARES) */
+        /* FLUJO DIFERENCIADO POR TOKEN */
         .q-wave-box {
             width: 100%;
-            height: 82px;
+            height: 86px;
             border-radius: 13px;
             background: var(--hud-subbg);
-            border: 1px solid rgba(148, 163, 184, 0.18);
+            border: 1px solid rgba(148, 163, 184, 0.2);
             overflow: hidden;
             position: relative;
         }
@@ -566,7 +599,7 @@
             display: block;
         }
 
-        /* COMPARATIVA DE PRECIO EN USD / BNB / BTC */
+        /* COMPARATIVA USD / BNB / BTC */
         .cross-rates {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -597,7 +630,7 @@
             text-overflow: ellipsis;
         }
 
-        /* MÉTRICAS DE MERCADO */
+        /* MÉTRICAS */
         .q-stats {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -623,7 +656,42 @@
             margin-top: 2px;
         }
 
-        /* LIBRO DE ÓRDENES: COMPRAS (BIDS) VS VENTAS (ASKS) */
+        /* CALCULADORA RÁPIDA DE POSICIÓN / ESTIMACIÓN */
+        .calc-bar {
+            background: var(--hud-subbg);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 11px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.72rem;
+        }
+
+        .calc-input {
+            width: 82px;
+            background: rgba(20, 10, 46, 0.95);
+            border: 1px solid rgba(34, 211, 238, 0.4);
+            border-radius: 7px;
+            padding: 4px 7px;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.74rem;
+            outline: none;
+        }
+
+        .calc-out {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            color: #67e8f9;
+            font-weight: 800;
+            text-align: right;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* LIBRO DE ÓRDENES */
         .orderbook-box {
             background: var(--hud-subbg);
             border: 1px solid rgba(148, 163, 184, 0.16);
@@ -667,7 +735,7 @@
             color: #fda4af;
         }
 
-        /* VERIFICACIÓN DE TOKEN (CHECKLIST + ACCIONES) */
+        /* VERIFICACIÓN Y AUDITORÍA RÁPIDA */
         .verify-strip {
             display: flex;
             flex-wrap: wrap;
@@ -682,12 +750,18 @@
             background: rgba(30, 41, 59, 0.85);
             border: 1px solid rgba(148, 163, 184, 0.25);
             color: #e2e8f0;
+            text-decoration: none;
         }
 
         .v-tag.ok {
             background: rgba(16, 185, 129, 0.14);
             border-color: rgba(52, 211, 153, 0.4);
             color: #6ee7b7;
+        }
+
+        .v-tag.audit:hover {
+            border-color: #67e8f9;
+            color: #67e8f9;
         }
 
         /* SELLO WOW */
@@ -791,13 +865,16 @@
             cursor: pointer;
         }
 
-        /* SECCIÓN INFERIOR: ÓRDENES DE COMPRA / VENTA POR TOKEN (LLENA EL ESPACIO VACÍO) */
+        /* SECCIÓN INFERIOR: ÓRDENES DE COMPRA / VENTA + MATRIZ DE VERIFICACIÓN */
         .orders-feed-panel {
             background: var(--hud-bg);
             border: 1.5px solid rgba(192, 132, 252, 0.35);
             border-radius: 20px;
             padding: 14px;
             box-shadow: 0 18px 46px rgba(0, 0, 0, 0.68);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
 
         .orders-head {
@@ -806,7 +883,6 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 12px;
         }
 
         .orders-head h3 {
@@ -824,6 +900,10 @@
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 10px;
+        }
+
+        .orders-columns.single-col {
+            grid-template-columns: minmax(0, 1fr);
         }
 
         @media (max-width: 960px) {
@@ -890,16 +970,23 @@
     <div class="cyber-grid"></div>
     <canvas id="fxCanvas"></canvas>
 
+    <div class="lightning-overlay">
+        <div class="bolt-streak z1"></div>
+        <div class="bolt-streak z2"></div>
+        <div class="bolt-streak z3"></div>
+        <div class="bolt-streak z4"></div>
+    </div>
+
     <!-- BIENVENIDA FLOTANTE -->
     <div class="welcome-screen" id="welcomeScreen">
         <div class="welcome-stage">
             <div class="welcome-halo-wrap">
                 <div class="orbit-ring"></div>
-                <img class="welcome-emblem" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="ZAARD XENOCRYPT">
+                <img class="welcome-emblem" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png" alt="ZAARD XENOCRYPT">
             </div>
             <h1 class="welcome-title">ZAARD QUANTUM MATRIX</h1>
             <p class="welcome-desc">
-                Terminal de movimiento, pares <strong>BNB / BTC / USD</strong>, libro de órdenes, verificación y accesos a PancakeSwap para <strong>ZARD</strong>, <strong>PANGA</strong>, <strong>ZYM</strong> y <strong>ZARED</strong>.
+                Terminal de movimiento, pares <strong>BNB / BTC / USD</strong>, libro de órdenes, calculadora, verificación y PancakeSwap para <strong>ZARD</strong>, <strong>PANGA</strong>, <strong>ZYM</strong> y <strong>ZARED</strong>.
             </p>
             <button class="btn-enter-matrix" onclick="enterMatrix()">⚡ ENTRAR A LA TERMINAL</button>
         </div>
@@ -910,7 +997,7 @@
         <!-- CABECERA -->
         <header class="top-hud">
             <div class="hud-brand">
-                <img class="hud-logo" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="Logo">
+                <img class="hud-logo" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png" alt="Logo">
                 <div>
                     <div class="hud-name">ZAARD QUANTUM MATRIX</div>
                     <div class="hud-sub">XENOCRYPT TELEMETRY · BNB / BTC / USD · PANCAKESWAP V2</div>
@@ -935,7 +1022,7 @@
         <!-- NÚCLEO CUÁNTICO + REFERENCIAS BNB / BTC / USD -->
         <section class="quantum-core-panel">
             <div class="core-canvas-wrap">
-                <span class="core-tag-top">THE CORE · ESTELAS & FLUJO 4-TOKEN</span>
+                <span class="core-tag-top">THE CORE · ÓRBITAS, RAYOS & ESTELAS 4-TOKEN</span>
                 <canvas id="coreCanvas"></canvas>
             </div>
 
@@ -960,8 +1047,8 @@
 
                 <div class="pressure-meter">
                     <div class="pressure-labels">
-                        <span style="color:#6ee7b7;" id="bullPct">COMPRAS (BIDS) 62%</span>
-                        <span style="color:#fda4af;" id="bearPct">VENTAS (ASKS) 38%</span>
+                        <span style="color:#6ee7b7;" id="bullPct">COMPRAS (BIDS) 64%</span>
+                        <span style="color:#fda4af;" id="bearPct">VENTAS (ASKS) 36%</span>
                     </div>
                     <div class="pressure-track">
                         <div class="pressure-bull" id="bullBar"></div>
@@ -969,7 +1056,7 @@
                 </div>
 
                 <div class="pulse-tape" id="pulseTape">
-                    ⚡ ESTELAS ACTIVAS: BNB ↔ ZARD · BNB ↔ PANGA · BNB ↔ ZYM · BNB ↔ ZARED
+                    ⚡ RITMOS DISTINTOS: ZARD FÉNIX · PANGA ÁGIL · ZYM VÓRTICE · ZARED ANCLA
                 </div>
             </div>
         </section>
@@ -981,10 +1068,10 @@
             <article class="q-card" data-sym="ZARD">
                 <div class="q-header">
                     <div class="q-identity">
-                        <img class="q-thumb" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1795646596681-e86895b90a31625a5d3757a4182113d2.jpg" alt="ZARD">
+                        <img class="q-thumb" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png" alt="ZARD">
                         <div>
                             <div class="q-title" style="color:#fdba74;">🔥 ZARD</div>
-                            <div class="q-sub">Núcleo Fénix · Par BNB/ZARD</div>
+                            <div class="q-sub">Núcleo Fénix · Pulso Constante</div>
                         </div>
                     </div>
                     <span class="q-badge up" id="chg-ZARD">+0.00%</span>
@@ -1024,10 +1111,16 @@
                     </div>
                 </div>
 
+                <div class="calc-bar">
+                    <label for="calc-in-ZARD" style="color:#cbd5e1;font-weight:800;">USD:</label>
+                    <input id="calc-in-ZARD" class="calc-input" type="number" min="0" step="any" value="10" oninput="updateCalc('ZARD')">
+                    <span class="calc-out" id="calc-out-ZARD">≈ -- ZARD</span>
+                </div>
+
                 <div class="orderbook-box">
                     <div class="ob-title">
                         <span>LIBRO DE ÓRDENES · COMPRA / VENTA</span>
-                        <span style="color:#67e8f9;">DEPTH</span>
+                        <span style="color:#fdba74;">DEPTH</span>
                     </div>
                     <div class="ob-cols" id="ob-ZARD"></div>
                 </div>
@@ -1035,8 +1128,8 @@
                 <div class="verify-strip">
                     <span class="v-tag ok">✓ BEP-20 BSC</span>
                     <span class="v-tag ok">✓ 0% TAX</span>
-                    <span class="v-tag">✓ RENOUNCED / BURN</span>
-                    <span class="v-tag">✓ DEXSCREENER</span>
+                    <a class="v-tag audit" href="https://tokensniffer.com/token/bsc/0xE2879d1172215E728472D7827586bd2796aFA3fB" target="_blank">Sniffer ↗</a>
+                    <a class="v-tag audit" href="https://app.bubblemaps.io/bsc/token/0xE2879d1172215E728472D7827586bd2796aFA3fB" target="_blank">Bubbles ↗</a>
                 </div>
 
                 <div class="q-wow">
@@ -1060,10 +1153,10 @@
             <article class="q-card" data-sym="PANGA">
                 <div class="q-header">
                     <div class="q-identity">
-                        <img class="q-thumb" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1795646357500-32b7cad1ffe8ae77e03aefd9992b44d1.jpg" alt="PANGA">
+                        <img class="q-thumb" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png" alt="PANGA">
                         <div>
                             <div class="q-title" style="color:#67e8f9;">💎 PANGA</div>
-                            <div class="q-sub">Fuerza Vital · Par BNB/PANGA</div>
+                            <div class="q-sub">Fuerza Vital · Ritmo Rápido</div>
                         </div>
                     </div>
                     <span class="q-badge up" id="chg-PANGA">+0.00%</span>
@@ -1103,6 +1196,12 @@
                     </div>
                 </div>
 
+                <div class="calc-bar">
+                    <label for="calc-in-PANGA" style="color:#cbd5e1;font-weight:800;">USD:</label>
+                    <input id="calc-in-PANGA" class="calc-input" type="number" min="0" step="any" value="10" oninput="updateCalc('PANGA')">
+                    <span class="calc-out" id="calc-out-PANGA">≈ -- PANGA</span>
+                </div>
+
                 <div class="orderbook-box">
                     <div class="ob-title">
                         <span>LIBRO DE ÓRDENES · COMPRA / VENTA</span>
@@ -1114,8 +1213,8 @@
                 <div class="verify-strip">
                     <span class="v-tag ok">✓ BEP-20 BSC</span>
                     <span class="v-tag ok">✓ 0% TAX</span>
-                    <span class="v-tag">✓ NUEVO CONTRATO</span>
-                    <span class="v-tag">✓ DEXSCREENER</span>
+                    <a class="v-tag audit" href="https://tokensniffer.com/token/bsc/0x72faa326fa27a920a351f04e7abcbc4de522cea4" target="_blank">Sniffer ↗</a>
+                    <a class="v-tag audit" href="https://app.bubblemaps.io/bsc/token/0x72faa326fa27a920a351f04e7abcbc4de522cea4" target="_blank">Bubbles ↗</a>
                 </div>
 
                 <div class="q-wow">
@@ -1139,10 +1238,10 @@
             <article class="q-card" data-sym="ZYM">
                 <div class="q-header">
                     <div class="q-identity">
-                        <img class="q-thumb" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1795646336717-f5893b3e58aeffb315b646e8b177afc8.jpg" alt="ZYM">
+                        <img class="q-thumb" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png" alt="ZYM">
                         <div>
                             <div class="q-title" style="color:#e9d5ff;">🌀 ZYM</div>
-                            <div class="q-sub">Vórtice Cinético · Par BNB/ZYM</div>
+                            <div class="q-sub">Vórtice Cinético · Alta Frecuencia</div>
                         </div>
                     </div>
                     <span class="q-badge up" id="chg-ZYM">+0.00%</span>
@@ -1182,6 +1281,12 @@
                     </div>
                 </div>
 
+                <div class="calc-bar">
+                    <label for="calc-in-ZYM" style="color:#cbd5e1;font-weight:800;">USD:</label>
+                    <input id="calc-in-ZYM" class="calc-input" type="number" min="0" step="any" value="10" oninput="updateCalc('ZYM')">
+                    <span class="calc-out" id="calc-out-ZYM">≈ -- ZYM</span>
+                </div>
+
                 <div class="orderbook-box">
                     <div class="ob-title">
                         <span>LIBRO DE ÓRDENES · COMPRA / VENTA</span>
@@ -1193,8 +1298,8 @@
                 <div class="verify-strip">
                     <span class="v-tag ok">✓ BEP-20 BSC</span>
                     <span class="v-tag ok">✓ 0% TAX</span>
-                    <span class="v-tag">✓ FLUJO ÁGIL</span>
-                    <span class="v-tag">✓ DEXSCREENER</span>
+                    <a class="v-tag audit" href="https://tokensniffer.com/token/bsc/0x3984bd80e73777f2e790892435338d032b987bc7" target="_blank">Sniffer ↗</a>
+                    <a class="v-tag audit" href="https://app.bubblemaps.io/bsc/token/0x3984bd80e73777f2e790892435338d032b987bc7" target="_blank">Bubbles ↗</a>
                 </div>
 
                 <div class="q-wow">
@@ -1218,10 +1323,10 @@
             <article class="q-card" data-sym="ZARED">
                 <div class="q-header">
                     <div class="q-identity">
-                        <img class="q-thumb" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1795646297882-32758289bf59f0439c5ff5c070b5fb2a.jpg" alt="ZARED">
+                        <img class="q-thumb" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790288769685-7d9a89bc13043a812c4889cb55ac4a54.png" alt="ZARED">
                         <div>
                             <div class="q-title" style="color:#fcd34d;">👑 ZARED</div>
-                            <div class="q-sub">Ancla Estratégica · Par BNB/ZARED</div>
+                            <div class="q-sub">Ancla Estratégica · Pulso Sereno</div>
                         </div>
                     </div>
                     <span class="q-badge up" id="chg-ZARED">+0.00%</span>
@@ -1261,6 +1366,12 @@
                     </div>
                 </div>
 
+                <div class="calc-bar">
+                    <label for="calc-in-ZARED" style="color:#cbd5e1;font-weight:800;">USD:</label>
+                    <input id="calc-in-ZARED" class="calc-input" type="number" min="0" step="any" value="10" oninput="updateCalc('ZARED')">
+                    <span class="calc-out" id="calc-out-ZARED">≈ -- ZARED</span>
+                </div>
+
                 <div class="orderbook-box">
                     <div class="ob-title">
                         <span>LIBRO DE ÓRDENES · COMPRA / VENTA</span>
@@ -1272,8 +1383,8 @@
                 <div class="verify-strip">
                     <span class="v-tag ok">✓ BEP-20 BSC</span>
                     <span class="v-tag ok">✓ 0% TAX</span>
-                    <span class="v-tag">✓ RESPALDO</span>
-                    <span class="v-tag">✓ DEXSCREENER</span>
+                    <a class="v-tag audit" href="https://tokensniffer.com/token/bsc/0xfc2aca08fc64e51793c32e9088fc43a57d39690e" target="_blank">Sniffer ↗</a>
+                    <a class="v-tag audit" href="https://app.bubblemaps.io/bsc/token/0xfc2aca08fc64e51793c32e9088fc43a57d39690e" target="_blank">Bubbles ↗</a>
                 </div>
 
                 <div class="q-wow">
@@ -1295,11 +1406,11 @@
 
         </section>
 
-        <!-- PANEL INFERIOR: ÓRDENES DE COMPRA Y VENTA POR TOKEN (LLENA EL ESPACIO ABAJO) -->
+        <!-- PANEL INFERIOR: ÓRDENES DE COMPRA Y VENTA POR TOKEN -->
         <section class="orders-feed-panel">
             <div class="orders-head">
                 <h3>📊 Flujo de Órdenes de Compra y Venta por Token</h3>
-                <span>Profundidad estimada en torno al precio / liquidez de pool</span>
+                <span>Niveles estimados alrededor del precio / liquidez de pool</span>
             </div>
             <div class="orders-columns" id="ordersColumns">
                 <div class="token-order-col" data-ocol="ZARD">
@@ -1329,7 +1440,8 @@
                 addr: "0xE2879d1172215E728472D7827586bd2796aFA3fB",
                 color: "#ff6b1a",
                 rgba: "rgba(255, 107, 26, 0.34)",
-                speed: 1.25,
+                speed: 1.2,
+                waveKind: "phoenix",
                 price: 0.001326,
                 liq: 142.89,
                 vol: 24.79
@@ -1338,7 +1450,8 @@
                 addr: "0x72faa326fa27a920a351f04e7abcbc4de522cea4",
                 color: "#22d3ee",
                 rgba: "rgba(34, 211, 238, 0.34)",
-                speed: 1.15,
+                speed: 2.15,
+                waveKind: "agile",
                 price: 0.000517,
                 liq: 2.9,
                 vol: 1.43
@@ -1347,7 +1460,8 @@
                 addr: "0x3984bd80e73777f2e790892435338d032b987bc7",
                 color: "#c084fc",
                 rgba: "rgba(192, 132, 252, 0.34)",
-                speed: 1.38,
+                speed: 2.75,
+                waveKind: "vortex",
                 price: 0.00018,
                 liq: 12.0,
                 vol: 4.5
@@ -1356,7 +1470,8 @@
                 addr: "0xfc2aca08fc64e51793c32e9088fc43a57d39690e",
                 color: "#f59e0b",
                 rgba: "rgba(245, 158, 11, 0.34)",
-                speed: 1.05,
+                speed: 0.65,
+                waveKind: "anchor",
                 price: 0.00042,
                 liq: 18.0,
                 vol: 6.2
@@ -1384,13 +1499,16 @@
             const quad = document.getElementById("quadTokens");
             const cards = document.querySelectorAll(".q-card");
             const cols = document.querySelectorAll(".token-order-col");
+            const ordersWrap = document.getElementById("ordersColumns");
 
             if (mode === "ALL") {
                 quad.classList.remove("focused-mode");
+                ordersWrap.classList.remove("single-col");
                 cards.forEach(c => c.classList.remove("is-hidden"));
                 cols.forEach(col => col.classList.remove("hide-col"));
             } else {
                 quad.classList.add("focused-mode");
+                ordersWrap.classList.add("single-col");
                 cards.forEach(c => c.classList.toggle("is-hidden", c.dataset.sym !== mode));
                 cols.forEach(col => col.classList.toggle("hide-col", col.dataset.ocol !== mode));
             }
@@ -1413,6 +1531,16 @@
             if (!v || isNaN(v)) return "0 " + sym;
             if (v < 0.000001) return v.toExponential(2) + " " + sym;
             return v.toFixed(8).replace(/0+$/, "").replace(/\.$/, "") + " " + sym;
+        }
+
+        function updateCalc(sym) {
+            const inp = document.getElementById(`calc-in-${sym}`);
+            const out = document.getElementById(`calc-out-${sym}`);
+            if (!inp || !out) return;
+            const usdAmt = parseFloat(inp.value || 0);
+            const pr = TOKENS[sym].price || 0.001;
+            const est = usdAmt > 0 && pr > 0 ? usdAmt / pr : 0;
+            out.textContent = "≈ " + Number(est).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " " + sym;
         }
 
         function renderOrdersForToken(sym) {
@@ -1498,7 +1626,6 @@
                         TOKENS[sym].price = pr;
                         TOKENS[sym].liq = lq;
                         TOKENS[sym].vol = vl;
-                        TOKENS[sym].speed = Math.min(2.1, Math.max(0.85, 1 + Math.abs(chg) / 25 + (vl > 0 ? 0.2 : 0)));
 
                         document.getElementById(`usd-${sym}`).textContent = fmtUsd(pr);
                         document.getElementById(`bnb-${sym}`).textContent = fmtCrypto(pr / benchBnbUsd, "BNB");
@@ -1523,6 +1650,7 @@
                         chgEl.className = "q-badge up";
                         posCount++;
                     }
+                    updateCalc(sym);
                     renderOrdersForToken(sym);
                 });
 
@@ -1541,6 +1669,7 @@
                     document.getElementById(`liq-${sym}`).textContent = fmtShort(TOKENS[sym].liq);
                     document.getElementById(`vol-${sym}`).textContent = fmtShort(TOKENS[sym].vol);
                     document.getElementById(`tx-${sym}`).textContent = "BSC";
+                    updateCalc(sym);
                     renderOrdersForToken(sym);
                 });
                 st.textContent = "PULSO ACTIVO";
@@ -1550,7 +1679,7 @@
         syncAll();
         setInterval(syncAll, 20000);
 
-        // Estelas animadas y gráficos
+        // Órbitas, rayos, chispas y ondas diferenciadas por moneda
         const fxCanvas = document.getElementById("fxCanvas");
         const fxCtx = fxCanvas.getContext("2d");
         const coreCanvas = document.getElementById("coreCanvas");
@@ -1559,18 +1688,19 @@
         const tokenSyms = Object.keys(TOKENS);
 
         let winW = 0, winH = 0;
-        const bgParticles = [];
-        for (let i = 0; i < 60; i++) {
-            bgParticles.push({
-                x: Math.random() * 2200,
-                y: Math.random() * 2200,
-                vy: -(Math.random() * 1.2 + 0.35),
-                r: Math.random() * 2 + 0.6,
-                a: Math.random() * 0.45 + 0.15
+        const sparks = [];
+        for (let i = 0; i < 80; i++) {
+            sparks.push({
+                x: Math.random() * 2400,
+                y: Math.random() * 2400,
+                vx: (Math.random() - 0.5) * 1.4,
+                vy: -(Math.random() * 2.1 + 0.5),
+                r: Math.random() * 2.5 + 0.7,
+                a: Math.random() * 0.65 + 0.2,
+                c: i % 3 === 0 ? "#ff6b1a" : (i % 3 === 1 ? "#22d3ee" : "#c084fc")
             });
         }
 
-        // Estelas que viajan entre nodos y el centro
         const comets = tokenSyms.flatMap((sym, sIdx) =>
             [0, 1, 2].map(k => ({
                 sym,
@@ -1603,43 +1733,50 @@
 
         let t = 0;
         function animate() {
-            t += 0.03;
+            t += 0.032;
 
+            // Chispas y electricidad global
             fxCtx.clearRect(0, 0, winW, winH);
-            for (const p of bgParticles) {
+            for (const p of sparks) {
+                p.x += p.vx;
                 p.y += p.vy;
                 if (p.y < -15) { p.y = winH + 15; p.x = Math.random() * winW; }
                 fxCtx.save();
                 fxCtx.globalAlpha = p.a;
-                fxCtx.fillStyle = "#67e8f9";
+                fxCtx.fillStyle = p.c;
+                fxCtx.shadowColor = p.c;
+                fxCtx.shadowBlur = 10;
                 fxCtx.beginPath();
                 fxCtx.arc(p.x % winW, p.y, p.r, 0, Math.PI * 2);
                 fxCtx.fill();
                 fxCtx.restore();
             }
 
-            // Núcleo con estelas yendo y viniendo hacia los 4 tokens
+            // Núcleo central con órbitas, rayos y estelas
             const cw = coreCanvas.width;
             const ch = coreCanvas.height;
             coreCtx.clearRect(0, 0, cw, ch);
             const cx = cw * 0.5;
             const cy = ch * 0.5;
-            const radius = Math.min(cw, ch) * 0.33;
+            const radius = Math.min(cw, ch) * 0.34;
 
-            // Anillos orbitales
-            for (let rIdx = 1; rIdx <= 2; rIdx++) {
+            // Órbitas giratorias
+            for (let orb = 1; orb <= 3; orb++) {
                 coreCtx.save();
-                coreCtx.strokeStyle = rIdx === 1 ? "rgba(34, 211, 238, 0.24)" : "rgba(192, 132, 252, 0.2)";
+                coreCtx.translate(cx, cy);
+                coreCtx.rotate(t * (orb % 2 === 0 ? 0.55 : -0.45) * orb * 0.4);
+                coreCtx.strokeStyle = orb === 1 ? "rgba(34, 211, 238, 0.35)" : (orb === 2 ? "rgba(255, 107, 26, 0.28)" : "rgba(192, 132, 252, 0.28)");
+                coreCtx.setLineDash(orb === 2 ? [6, 6] : []);
                 coreCtx.lineWidth = 1.5;
                 coreCtx.beginPath();
-                coreCtx.arc(cx, cy, radius * (rIdx * 0.52), 0, Math.PI * 2);
+                coreCtx.ellipse(0, 0, radius * (0.42 + orb * 0.18), radius * (0.24 + orb * 0.14), 0, 0, Math.PI * 2);
                 coreCtx.stroke();
                 coreCtx.restore();
             }
 
-            // 4 nodos periféricos (ZARD, PANGA, ZYM, ZARED)
+            // 4 nodos orbitales de los tokens
             const nodes = tokenSyms.map((sym, i) => {
-                const ang = (i * Math.PI * 0.5) - Math.PI * 0.25 + Math.sin(t * 0.4 + i) * 0.08;
+                const ang = (i * Math.PI * 0.5) + t * 0.45 * TOKENS[sym].speed;
                 return {
                     sym,
                     x: cx + Math.cos(ang) * radius,
@@ -1648,11 +1785,11 @@
                 };
             });
 
-            // Líneas base + estelas
+            // Líneas base
             nodes.forEach(nd => {
                 coreCtx.save();
                 coreCtx.strokeStyle = nd.color;
-                coreCtx.globalAlpha = 0.24;
+                coreCtx.globalAlpha = 0.25;
                 coreCtx.lineWidth = 1.3;
                 coreCtx.beginPath();
                 coreCtx.moveTo(cx, cy);
@@ -1661,16 +1798,38 @@
                 coreCtx.restore();
             });
 
+            // Rayo eléctrico ocasional en el núcleo
+            if (Math.random() < 0.08) {
+                const target = nodes[Math.floor(Math.random() * nodes.length)];
+                coreCtx.save();
+                coreCtx.beginPath();
+                coreCtx.moveTo(cx, cy);
+                let lx = cx, ly = cy;
+                for (let s = 1; s <= 5; s++) {
+                    const frac = s / 5;
+                    lx = cx + (target.x - cx) * frac + (Math.random() - 0.5) * 14;
+                    ly = cy + (target.y - cy) * frac + (Math.random() - 0.5) * 14;
+                    coreCtx.lineTo(lx, ly);
+                }
+                coreCtx.strokeStyle = "#ffffff";
+                coreCtx.shadowColor = target.color;
+                coreCtx.shadowBlur = 16;
+                coreCtx.lineWidth = 2;
+                coreCtx.stroke();
+                coreCtx.restore();
+            }
+
+            // Estelas yendo y viniendo
             comets.forEach(cm => {
                 const nd = nodes[cm.idx];
-                cm.prog += 0.014 * TOKENS[cm.sym].speed;
+                cm.prog += 0.012 * TOKENS[cm.sym].speed;
                 if (cm.prog > 1) cm.prog = 0;
 
                 const u = cm.dir > 0 ? cm.prog : (1 - cm.prog);
                 const headX = cx + (nd.x - cx) * u;
                 const headY = cy + (nd.y - cy) * u;
 
-                const tailU = Math.max(0, Math.min(1, u - cm.dir * 0.16));
+                const tailU = Math.max(0, Math.min(1, u - cm.dir * 0.17));
                 const tailX = cx + (nd.x - cx) * tailU;
                 const tailY = cy + (nd.y - cy) * tailU;
 
@@ -1694,12 +1853,12 @@
                 coreCtx.restore();
             });
 
-            // Etiquetas en cada nodo
+            // Nodos y etiquetas
             nodes.forEach(nd => {
                 coreCtx.save();
                 coreCtx.fillStyle = nd.color;
                 coreCtx.shadowColor = nd.color;
-                coreCtx.shadowBlur = 12;
+                coreCtx.shadowBlur = 14;
                 coreCtx.beginPath();
                 coreCtx.arc(nd.x, nd.y, 6, 0, Math.PI * 2);
                 coreCtx.fill();
@@ -1711,17 +1870,17 @@
                 coreCtx.restore();
             });
 
-            // Núcleo central
+            // Núcleo central pulsante
             coreCtx.save();
             coreCtx.fillStyle = "#22d3ee";
             coreCtx.shadowColor = "#22d3ee";
-            coreCtx.shadowBlur = 22;
+            coreCtx.shadowBlur = 24;
             coreCtx.beginPath();
-            coreCtx.arc(cx, cy, 10 + Math.sin(t * 3) * 2, 0, Math.PI * 2);
+            coreCtx.arc(cx, cy, 10 + Math.sin(t * 3.5) * 2.5, 0, Math.PI * 2);
             coreCtx.fill();
             coreCtx.restore();
 
-            // Flujo compacto en cada tarjeta
+            // Ondas diferenciadas para cada token
             tokenSyms.forEach((sym, idx) => {
                 const sc = scopes[sym];
                 if (!sc || sc.offsetParent === null) return;
@@ -1733,18 +1892,35 @@
                 sctx.clearRect(0, 0, sw, sh);
                 sctx.save();
                 sctx.beginPath();
-                const amp = (sh * 0.24) * Math.min(1.45, cfg.speed);
                 const mid = sh * 0.52;
-                for (let x = 0; x <= sw; x += 4) {
-                    const phase = (x / sw) * Math.PI * 5;
-                    const y = mid + Math.sin(phase + t * 1.5 * cfg.speed + idx) * amp;
+
+                for (let x = 0; x <= sw; x += 3) {
+                    const normX = x / sw;
+                    let y = mid;
+                    if (cfg.waveKind === "phoenix") {
+                        // ZARD: pulso constante con ráfaga en el centro
+                        const burst = Math.exp(-Math.pow((normX - 0.52) * 4.5, 2));
+                        y = mid + Math.sin(normX * Math.PI * 4 + t * 1.4) * (sh * 0.22) * (1 + burst * 0.55);
+                    } else if (cfg.waveKind === "agile") {
+                        // PANGA: onda rápida y vibrante
+                        y = mid + Math.sin(normX * Math.PI * 7 - t * 2.8) * (sh * 0.24) + Math.cos(normX * Math.PI * 3 + t * 3.4) * (sh * 0.08);
+                    } else if (cfg.waveKind === "vortex") {
+                        // ZYM: alta frecuencia cinética modulada
+                        const mod = 0.65 + 0.35 * Math.sin(normX * Math.PI * 2 - t * 2.2);
+                        y = mid + Math.sin(normX * Math.PI * 10 + t * 3.9) * (sh * 0.23) * mod;
+                    } else {
+                        // ZARED: onda ancla lenta, ancha y firme
+                        y = mid + Math.sin(normX * Math.PI * 2.5 + t * 0.85 + idx) * (sh * 0.21);
+                    }
+
                     if (x === 0) sctx.moveTo(x, y);
                     else sctx.lineTo(x, y);
                 }
+
                 sctx.strokeStyle = cfg.color;
-                sctx.lineWidth = 2.4;
+                sctx.lineWidth = 2.5;
                 sctx.shadowColor = cfg.color;
-                sctx.shadowBlur = 10;
+                sctx.shadowBlur = 12;
                 sctx.stroke();
 
                 sctx.lineTo(sw, sh);
