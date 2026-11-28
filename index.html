@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ZAARD QUANTUM MATRIX | XENOCRYPT Motion & Verification Terminal</title>
+    <title>ZAARD QUANTUM MATRIX | QUANTIC XENOCRYPT</title>
 
     <meta name="description" content="Terminal de movimiento, pares BNB/BTC/USD, libro de órdenes, calculadora, verificación y apps del ecosistema ZAARD.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="ZAARD QUANTUM MATRIX | XENOCRYPT">
+    <meta property="og:title" content="ZAARD QUANTUM MATRIX | QUANTIC XENOCRYPT">
     <meta property="og:description" content="Consola de movimiento, órdenes, conversión BNB/BTC/USD, verificación y ecosistema ZAARD.">
     <meta property="og:image" content="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png">
 
@@ -80,7 +80,7 @@
         .bolt-streak {
             position: absolute;
             width: 4px;
-            height: 160px;
+            height: 165px;
             border-radius: 999px;
             background: linear-gradient(180deg, transparent, #facc15, #34d399, #22d3ee, #c084fc, #fb923c, transparent);
             filter: drop-shadow(0 0 12px #22d3ee) drop-shadow(0 0 24px #c084fc);
@@ -111,26 +111,26 @@
             100% { border-color: #c084fc; background-color: rgba(24, 9, 48, 0.95); box-shadow: 0 16px 42px rgba(0, 0, 0, 0.75), 0 0 26px rgba(192, 132, 252, 0.38); }
         }
 
-        /* BIENVENIDA FLOTANTE CON EFECTOS ELECTRICOS */
+        /* BIENVENIDA ESTILO PORTADA ZAARD INNOVATION + 4 MONEDAS ORBITANDO */
         .welcome-screen {
             position: fixed;
             inset: 0;
             z-index: 95;
             background:
-                radial-gradient(circle at 20% 25%, rgba(192, 132, 252, 0.28), transparent 48%),
-                radial-gradient(circle at 80% 30%, rgba(52, 211, 153, 0.24), transparent 48%),
-                radial-gradient(circle at 50% 55%, rgba(251, 146, 60, 0.22), rgba(3, 1, 8, 0.96) 72%, rgba(2, 1, 6, 0.99) 100%);
-            backdrop-filter: blur(10px);
+                radial-gradient(circle at 22% 28%, rgba(251, 146, 60, 0.24), transparent 45%),
+                radial-gradient(circle at 78% 28%, rgba(56, 189, 248, 0.22), transparent 45%),
+                radial-gradient(circle at 50% 56%, rgba(52, 211, 153, 0.16), rgba(4, 3, 14, 0.95) 68%, rgba(2, 1, 8, 0.99) 100%);
+            backdrop-filter: blur(8px);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 22px 16px;
+            padding: 20px 14px;
             transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
         }
 
         .welcome-screen.is-closed {
             opacity: 0;
-            transform: scale(1.06);
+            transform: scale(1.05);
             visibility: hidden;
             pointer-events: none;
         }
@@ -139,30 +139,71 @@
             position: relative;
             z-index: 4;
             width: 100%;
-            max-width: 630px;
+            max-width: 560px;
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
-            gap: 15px;
-            padding: 24px 18px;
-            border-radius: 26px;
-            border: 2px solid #c084fc;
-            animation: levitate 3.2s infinite alternate ease-in-out, containerColorCycle 5.5s infinite linear;
+            gap: 12px;
         }
 
-        @keyframes levitate {
-            0% { transform: translateY(-7px); }
-            100% { transform: translateY(7px); }
+        .welcome-brand-title {
+            font-size: clamp(1.5rem, 6vw, 2.25rem);
+            font-weight: 900;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #ffffff;
+            text-shadow: 0 0 18px rgba(255, 255, 255, 0.35), 0 4px 18px rgba(0, 0, 0, 0.85);
+        }
+
+        .welcome-brand-sub {
+            font-size: clamp(0.66rem, 2.5vw, 0.8rem);
+            font-weight: 900;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #4ade80, #22d3ee, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-desc {
+            font-size: clamp(0.76rem, 2.9vw, 0.9rem);
+            color: #cbd5e1;
+            line-height: 1.45;
+            max-width: 470px;
+        }
+
+        .welcome-orbit-arena {
+            position: relative;
+            width: 310px;
+            height: 290px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 4px 0;
+        }
+
+        @media (max-width: 420px) {
+            .welcome-orbit-arena {
+                width: 280px;
+                height: 265px;
+            }
         }
 
         .welcome-halo-wrap {
             position: relative;
-            width: 232px;
-            height: 232px;
+            width: 152px;
+            height: 152px;
             display: flex;
             align-items: center;
             justify-content: center;
+            z-index: 2;
+            animation: levitate 3.2s infinite alternate ease-in-out;
+        }
+
+        @keyframes levitate {
+            0% { transform: translateY(-6px); }
+            100% { transform: translateY(6px); }
         }
 
         .welcome-electric-aura {
@@ -170,27 +211,26 @@
             inset: -14px;
             border-radius: 50%;
             filter: blur(12px);
-            animation: shrineColorShift 5s infinite linear;
+            animation: shrineColorShift 5.5s infinite linear;
             z-index: 0;
         }
 
         .orbit-ring {
             position: absolute;
-            inset: 0;
+            inset: -12px;
             border-radius: 50%;
-            border: 2.5px dashed #38bdf8;
-            animation: spinRing 8s linear infinite;
-            box-shadow: 0 0 32px rgba(56, 189, 248, 0.6), inset 0 0 28px rgba(192, 132, 252, 0.45);
+            border: 2px solid rgba(52, 211, 153, 0.65);
+            animation: spinRing 9s linear infinite;
+            box-shadow: 0 0 24px rgba(52, 211, 153, 0.45), inset 0 0 20px rgba(192, 132, 252, 0.35);
             z-index: 1;
         }
 
         .orbit-ring-inner {
             position: absolute;
-            inset: 14px;
+            inset: -24px;
             border-radius: 50%;
-            border: 2.5px dotted #facc15;
-            animation: spinRingReverse 5s linear infinite;
-            box-shadow: 0 0 24px rgba(52, 211, 153, 0.65);
+            border: 1.5px dashed rgba(56, 189, 248, 0.55);
+            animation: spinRingReverse 6.5s linear infinite;
             z-index: 1;
         }
 
@@ -205,50 +245,52 @@
         }
 
         .welcome-emblem {
-            width: 78%;
-            height: 78%;
+            width: 100%;
+            height: 100%;
             border-radius: 50%;
             object-fit: cover;
-            border: 3px solid #ffffff;
+            border: 3px solid #34d399;
             position: relative;
             z-index: 2;
             animation: shrineImgGlow 5.5s infinite linear;
         }
 
-        .welcome-title {
-            font-size: clamp(1.65rem, 6vw, 2.65rem);
-            font-weight: 900;
-            line-height: 1.12;
-            background: linear-gradient(90deg, #facc15, #4ade80, #38bdf8, #c084fc, #fb923c);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .w-orbit-coin {
+            position: absolute;
+            z-index: 4;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffffff;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
         }
 
-        .welcome-desc {
-            font-size: clamp(0.92rem, 3.5vw, 1.08rem);
-            color: #f1f5f9;
-            line-height: 1.5;
-            max-width: 550px;
-        }
+        #wcoin-ZARD  { box-shadow: 0 0 16px #ff6b1a; }
+        #wcoin-PANGA { box-shadow: 0 0 16px #22d3ee; }
+        #wcoin-ZYM   { box-shadow: 0 0 16px #c084fc; }
+        #wcoin-ZARED { box-shadow: 0 0 16px #f59e0b; }
 
         .btn-enter-matrix {
-            margin-top: 6px;
-            padding: 14px 38px;
-            border: 2px solid #ffffff;
+            margin-top: 4px;
+            padding: 13px 32px;
+            border: 1.5px solid rgba(255, 255, 255, 0.75);
             border-radius: 999px;
             cursor: pointer;
-            font-size: 0.98rem;
+            font-size: 0.86rem;
             font-weight: 900;
             letter-spacing: 1px;
             text-transform: uppercase;
-            color: #051116;
-            background: linear-gradient(90deg, #facc15, #34d399, #38bdf8, #c084fc);
-            box-shadow: 0 0 34px rgba(52, 211, 153, 0.85), 0 0 54px rgba(192, 132, 252, 0.6);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            color: #031512;
+            background: linear-gradient(90deg, #34d399, #22d3ee, #facc15, #c084fc);
+            box-shadow: 0 0 28px rgba(52, 211, 153, 0.75), 0 0 46px rgba(34, 211, 238, 0.45);
+            transition: transform 0.2s ease, filter 0.2s ease;
         }
 
         .btn-enter-matrix:hover {
             transform: scale(1.04);
+            filter: brightness(1.08);
         }
 
         /* CONSOLA PRINCIPAL */
@@ -1287,20 +1329,30 @@
         <div class="bolt-streak z6"></div>
     </div>
 
-    <!-- BIENVENIDA FLOTANTE -->
+    <!-- BIENVENIDA ESTILO PORTADA ZAARD INNOVATION + 4 MONEDAS ORBITANDO -->
     <div class="welcome-screen" id="welcomeScreen">
         <div class="welcome-stage">
-            <div class="welcome-halo-wrap">
-                <div class="welcome-electric-aura"></div>
-                <div class="orbit-ring"></div>
-                <div class="orbit-ring-inner"></div>
-                <img class="welcome-emblem" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png" alt="ZAARD XENOCRYPT">
-            </div>
-            <h1 class="welcome-title">ZAARD QUANTUM MATRIX</h1>
+            <h1 class="welcome-brand-title">ZAARD INNOVATION</h1>
+            <div class="welcome-brand-sub">ECOSISTEMA ZAARD · LA NUEVA ERA DE LA ALTA INGENIERÍA WEB3</div>
             <p class="welcome-desc">
-                Terminal de movimiento, pares <strong>BNB / BTC / USD</strong>, libro de órdenes, calculadora, verificación, apps del ecosistema y Santuario Orbital para <strong>ZARD</strong>, <strong>PANGA</strong>, <strong>ZYM</strong> y <strong>ZARED</strong>.
+                Infraestructura descentralizada de grado institucional, contratos inteligentes inmutables y soberanía financiera impulsada por criptografía avanzada sobre BNB Smart Chain.
             </p>
-            <button class="btn-enter-matrix" onclick="enterMatrix()">⚡ ENTRAR A LA TERMINAL · v3.5</button>
+
+            <div class="welcome-orbit-arena" id="welcomeOrbitArena">
+                <div class="welcome-halo-wrap">
+                    <div class="welcome-electric-aura"></div>
+                    <div class="orbit-ring"></div>
+                    <div class="orbit-ring-inner"></div>
+                    <img class="welcome-emblem" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794778087598-7211c8eacb0881c46be5963a77a79230.png" alt="ZAARD INNOVATION">
+                </div>
+
+                <img id="wcoin-ZARD"  class="w-orbit-coin" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png" alt="ZARD">
+                <img id="wcoin-PANGA" class="w-orbit-coin" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png" alt="PANGA">
+                <img id="wcoin-ZYM"   class="w-orbit-coin" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png" alt="ZYM">
+                <img id="wcoin-ZARED" class="w-orbit-coin" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790288769685-7d9a89bc13043a812c4889cb55ac4a54.png" alt="ZARED">
+            </div>
+
+            <button class="btn-enter-matrix" onclick="enterMatrix()">⚡ ENTRAR AL QUANTIC XENOCRYPT</button>
         </div>
     </div>
 
@@ -1311,7 +1363,7 @@
             <div class="hud-brand">
                 <img class="hud-logo" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png" alt="Logo">
                 <div>
-                    <div class="hud-name">ZAARD QUANTUM MATRIX · v3.5 ELECTRIC</div>
+                    <div class="hud-name">ZAARD QUANTUM MATRIX · v3.6 QUANTIC</div>
                     <div class="hud-sub">XENOCRYPT TELEMETRY · BNB / BTC / USD · PANCAKESWAP V2</div>
                 </div>
             </div>
@@ -1849,6 +1901,14 @@
         let electricBurst = 0;
 
         const welcomeScreen = document.getElementById("welcomeScreen");
+        const welcomeOrbitArena = document.getElementById("welcomeOrbitArena");
+        const wOrbitEls = {
+            ZARD:  document.getElementById("wcoin-ZARD"),
+            PANGA: document.getElementById("wcoin-PANGA"),
+            ZYM:   document.getElementById("wcoin-ZYM"),
+            ZARED: document.getElementById("wcoin-ZARED")
+        };
+
         function spawnSparkBurst(cx, cy, count = 32) {
             for (let i = 0; i < count; i++) {
                 const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
@@ -1869,7 +1929,7 @@
 
         function enterMatrix() {
             electricBurst = 1.8;
-            spawnSparkBurst(window.innerWidth * 0.5, window.innerHeight * 0.5, 40);
+            spawnSparkBurst(window.innerWidth * 0.5, window.innerHeight * 0.5, 42);
             welcomeScreen.classList.add("is-closed");
         }
 
@@ -2178,6 +2238,27 @@
             t += 0.036;
             electricBurst = Math.max(0, electricBurst - 0.025);
             const activeColor = SHRINE_COLORS[Math.floor((t * 0.7) % SHRINE_COLORS.length)];
+
+            // 0. 4 monedas orbitando en la bienvenida
+            if (welcomeOrbitArena && !welcomeScreen.classList.contains("is-closed")) {
+                const wRect = welcomeOrbitArena.getBoundingClientRect();
+                const wCx = wRect.width * 0.5;
+                const wCy = wRect.height * 0.5;
+                const wRx = Math.min(wRect.width * 0.39, 118);
+                const wRy = Math.min(wRect.height * 0.39, 112);
+
+                tokenSyms.forEach((sym, i) => {
+                    const coin = wOrbitEls[sym];
+                    if (!coin) return;
+                    const ang = t * 0.85 + (i * Math.PI * 0.5);
+                    const px = wCx + Math.cos(ang) * wRx;
+                    const py = wCy + Math.sin(ang) * wRy;
+                    const scale = 0.86 + 0.24 * ((Math.sin(ang) + 1) * 0.5);
+                    coin.style.left = `${px}px`;
+                    coin.style.top = `${py}px`;
+                    coin.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+                });
+            }
 
             // 1. Chispas globales + arcos eléctricos ambientales
             fxCtx.clearRect(0, 0, winW, winH);
