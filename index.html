@@ -628,12 +628,16 @@
             border: 1px solid rgba(251, 113, 133, 0.45);
         }
 
+        /* CONSOLA DUAL POR TOKEN: RADAR DE BURBUJAS + ONDA COMPRA/VENTA */
         .q-wave-box {
             width: 100%;
-            height: 86px;
+            height: 112px;
             border-radius: 13px;
-            background: var(--hud-subbg);
-            border: 1px solid rgba(148, 163, 184, 0.2);
+            background:
+                radial-gradient(circle at 22% 50%, rgba(34, 211, 238, 0.08), transparent 45%),
+                radial-gradient(circle at 78% 50%, rgba(251, 113, 133, 0.07), transparent 48%),
+                var(--hud-subbg);
+            border: 1px solid rgba(148, 163, 184, 0.24);
             overflow: hidden;
             position: relative;
         }
@@ -642,6 +646,40 @@
             width: 100%;
             height: 100%;
             display: block;
+        }
+
+        .q-telemetry-pills {
+            position: absolute;
+            top: 6px;
+            left: 8px;
+            right: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+            font-size: 0.58rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        .q-pill-left {
+            color: #67e8f9;
+            background: rgba(4, 10, 24, 0.82);
+            padding: 2px 7px;
+            border-radius: 999px;
+            border: 1px solid rgba(34, 211, 238, 0.3);
+        }
+
+        .q-pill-right {
+            color: #a7f3d0;
+            background: rgba(4, 10, 24, 0.82);
+            padding: 2px 7px;
+            border-radius: 999px;
+            border: 1px solid rgba(52, 211, 153, 0.3);
+        }
+
+        .q-pill-right .sell-dot {
+            color: #fda4af;
         }
 
         .cross-rates {
@@ -1278,6 +1316,10 @@
                 </div>
 
                 <div class="q-wave-box">
+                    <div class="q-telemetry-pills">
+                        <span class="q-pill-left">● BUBBLE NODES</span>
+                        <span class="q-pill-right">BUY WAVE · <span class="sell-dot">SELL WAVE</span></span>
+                    </div>
                     <canvas id="scope-ZARD"></canvas>
                 </div>
 
@@ -1363,6 +1405,10 @@
                 </div>
 
                 <div class="q-wave-box">
+                    <div class="q-telemetry-pills">
+                        <span class="q-pill-left">● BUBBLE NODES</span>
+                        <span class="q-pill-right">BUY WAVE · <span class="sell-dot">SELL WAVE</span></span>
+                    </div>
                     <canvas id="scope-PANGA"></canvas>
                 </div>
 
@@ -1448,6 +1494,10 @@
                 </div>
 
                 <div class="q-wave-box">
+                    <div class="q-telemetry-pills">
+                        <span class="q-pill-left">● BUBBLE NODES</span>
+                        <span class="q-pill-right">BUY WAVE · <span class="sell-dot">SELL WAVE</span></span>
+                    </div>
                     <canvas id="scope-ZYM"></canvas>
                 </div>
 
@@ -1533,6 +1583,10 @@
                 </div>
 
                 <div class="q-wave-box">
+                    <div class="q-telemetry-pills">
+                        <span class="q-pill-left">● BUBBLE NODES</span>
+                        <span class="q-pill-right">BUY WAVE · <span class="sell-dot">SELL WAVE</span></span>
+                    </div>
                     <canvas id="scope-ZARED"></canvas>
                 </div>
 
@@ -1666,7 +1720,8 @@
                 waveKind: "phoenix",
                 price: 0.001326,
                 liq: 142.89,
-                vol: 24.79
+                vol: 24.79,
+                sellBias: 0.42
             },
             PANGA: {
                 addr: "0x72faa326fa27a920a351f04e7abcbc4de522cea4",
@@ -1676,7 +1731,8 @@
                 waveKind: "agile",
                 price: 0.000517,
                 liq: 2.9,
-                vol: 1.43
+                vol: 1.43,
+                sellBias: 0.48
             },
             ZYM: {
                 addr: "0x3984bd80e73777f2e790892435338d032b987bc7",
@@ -1686,7 +1742,8 @@
                 waveKind: "vortex",
                 price: 0.00018,
                 liq: 12.0,
-                vol: 4.5
+                vol: 4.5,
+                sellBias: 0.52
             },
             ZARED: {
                 addr: "0xfc2aca08fc64e51793c32e9088fc43a57d39690e",
@@ -1696,7 +1753,8 @@
                 waveKind: "anchor",
                 price: 0.00042,
                 liq: 18.0,
-                vol: 6.2
+                vol: 6.2,
+                sellBias: 0.38
             }
         };
 
@@ -1845,11 +1903,16 @@
                         const lq = parseFloat(top.liquidity?.usd || 0);
                         const vl = parseFloat(top.volume?.h24 || 0);
                         const chg = parseFloat(top.priceChange?.h24 || 0);
-                        const tx24 = (top.txns?.h24?.buys || 0) + (top.txns?.h24?.sells || 0);
+                        const buys24 = top.txns?.h24?.buys || 0;
+                        const sells24 = top.txns?.h24?.sells || 0;
+                        const tx24 = buys24 + sells24;
 
                         TOKENS[sym].price = pr;
                         TOKENS[sym].liq = lq;
                         TOKENS[sym].vol = vl;
+                        if (tx24 > 0) {
+                            TOKENS[sym].sellBias = Math.min(0.85, Math.max(0.15, sells24 / tx24));
+                        }
 
                         document.getElementById(`usd-${sym}`).textContent = fmtUsd(pr);
                         document.getElementById(`bnb-${sym}`).textContent = fmtCrypto(pr / benchBnbUsd, "BNB");
@@ -1919,6 +1982,24 @@
             ZYM:   document.getElementById("coin-ZYM"),
             ZARED: document.getElementById("coin-ZARED")
         };
+
+        // Burbujas estilo Bubblemaps por token
+        const bubbleMaps = {};
+        tokenSyms.forEach((sym, sIdx) => {
+            const count = 9;
+            bubbleMaps[sym] = Array.from({ length: count }, (_, bIdx) => {
+                const isSellNode = bIdx % 3 === 2;
+                const baseR = bIdx === 0 ? 7.5 : (bIdx < 4 ? 5.2 : 3.2);
+                const distRatio = 0.24 + ((bIdx * 0.17) % 0.62);
+                return {
+                    ang: (bIdx * 2.39996) + sIdx * 0.7,
+                    spd: ((bIdx % 2 === 0 ? 1 : -1) * (0.008 + (bIdx % 4) * 0.003)) * TOKENS[sym].speed,
+                    distRatio,
+                    r: baseR,
+                    isSellNode
+                };
+            });
+        });
 
         let winW = 0, winH = 0;
         const sparks = [];
@@ -2124,7 +2205,7 @@
             coreCtx.fill();
             coreCtx.restore();
 
-            // 3. Ondas diferenciadas por token
+            // 3. Visor dual por token: Radar Bubblemaps (izquierda) + Ondas Compra / Venta (derecha)
             tokenSyms.forEach((sym, idx) => {
                 const sc = scopes[sym];
                 if (!sc || sc.offsetParent === null) return;
@@ -2132,44 +2213,153 @@
                 const sw = sc.width;
                 const sh = sc.height;
                 const cfg = TOKENS[sym];
+                const dpr = Math.min(2, window.devicePixelRatio || 1);
 
                 sctx.clearRect(0, 0, sw, sh);
+
+                const splitX = Math.min(sw * 0.40, Math.max(sw * 0.30, sh * 1.15));
+
+                // Separador vertical sutil
+                sctx.save();
+                sctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
+                sctx.lineWidth = 1;
+                sctx.beginPath();
+                sctx.moveTo(splitX, 6 * dpr);
+                sctx.lineTo(splitX, sh - 6 * dpr);
+                sctx.stroke();
+                sctx.restore();
+
+                // --- IZQUIERDA: MAPA DE BURBUJAS / NODOS ESTILO BUBBLEMAPS ---
+                const rCx = splitX * 0.5;
+                const rCy = sh * 0.56;
+                const maxOrbitR = Math.min(rCx, sh * 0.42) - 4 * dpr;
+                const bNodes = bubbleMaps[sym];
+
+                const coords = bNodes.map(bn => {
+                    bn.ang += bn.spd;
+                    const rad = Math.max(6 * dpr, maxOrbitR * bn.distRatio);
+                    return {
+                        x: rCx + Math.cos(bn.ang) * rad,
+                        y: rCy + Math.sin(bn.ang) * rad * 0.85,
+                        r: bn.r * dpr * (0.92 + 0.12 * Math.sin(t * 2.5 + bn.ang)),
+                        isSellNode: bn.isSellNode
+                    };
+                });
+
+                // Líneas de conexión entre núcleo y burbujas
+                sctx.save();
+                coords.forEach((c, cIdx) => {
+                    sctx.strokeStyle = c.isSellNode ? "rgba(251, 113, 133, 0.28)" : cfg.rgba;
+                    sctx.lineWidth = 1.1 * dpr;
+                    sctx.beginPath();
+                    sctx.moveTo(rCx, rCy);
+                    sctx.lineTo(c.x, c.y);
+                    sctx.stroke();
+
+                    if (cIdx > 0) {
+                        const prev = coords[cIdx - 1];
+                        sctx.globalAlpha = 0.16;
+                        sctx.beginPath();
+                        sctx.moveTo(prev.x, prev.y);
+                        sctx.lineTo(c.x, c.y);
+                        sctx.stroke();
+                        sctx.globalAlpha = 1;
+                    }
+                });
+                sctx.restore();
+
+                // Dibujar burbujas
+                coords.forEach(c => {
+                    const col = c.isSellNode ? "#fb7185" : cfg.color;
+                    sctx.save();
+                    sctx.fillStyle = col;
+                    sctx.globalAlpha = 0.88;
+                    sctx.beginPath();
+                    sctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+                    sctx.fill();
+                    sctx.lineWidth = 1.2 * dpr;
+                    sctx.strokeStyle = "#ffffff";
+                    sctx.globalAlpha = 0.55;
+                    sctx.stroke();
+                    sctx.restore();
+                });
+
+                // Burbuja central del token
+                sctx.save();
+                sctx.fillStyle = cfg.color;
+                sctx.beginPath();
+                sctx.arc(rCx, rCy, 6.2 * dpr + Math.sin(t * 3 + idx) * dpr, 0, Math.PI * 2);
+                sctx.fill();
+                sctx.strokeStyle = "#ffffff";
+                sctx.lineWidth = 1.5 * dpr;
+                sctx.stroke();
+                sctx.restore();
+
+                // --- DERECHA: ONDA DE COMPRA (VERDE) + ONDA DE VENTA (ROJO/CORAL) ---
+                const waveStartX = splitX + 6 * dpr;
+                const waveW = Math.max(20, sw - waveStartX - 6 * dpr);
+                const mid = sh * 0.58;
+                const sellAmpScale = 0.65 + (cfg.sellBias || 0.45) * 0.75;
+
+                // 1) Onda de Venta (roja/coral, debajo del eje o desplazada en fase)
                 sctx.save();
                 sctx.beginPath();
-                const mid = sh * 0.52;
+                for (let x = 0; x <= waveW; x += 3 * dpr) {
+                    const px = waveStartX + x;
+                    const normX = x / waveW;
+                    const sellWave =
+                        Math.sin(normX * Math.PI * 5 - t * 2.4 + idx) * (sh * 0.15) * sellAmpScale +
+                        Math.cos(normX * Math.PI * 9 - t * 3.6) * (sh * 0.06) * sellAmpScale;
+                    const py = mid + Math.abs(sellWave) * 0.78 + Math.sin(normX * Math.PI * 4 - t * 2) * (sh * 0.09);
+                    if (x === 0) sctx.moveTo(px, py);
+                    else sctx.lineTo(px, py);
+                }
+                sctx.strokeStyle = "#fb7185";
+                sctx.lineWidth = 1.9 * dpr;
+                sctx.stroke();
 
-                for (let x = 0; x <= sw; x += 3) {
-                    const normX = x / sw;
+                sctx.lineTo(waveStartX + waveW, sh);
+                sctx.lineTo(waveStartX, sh);
+                sctx.closePath();
+                const gSell = sctx.createLinearGradient(0, mid, 0, sh);
+                gSell.addColorStop(0, "rgba(251, 113, 133, 0.24)");
+                gSell.addColorStop(1, "transparent");
+                sctx.fillStyle = gSell;
+                sctx.fill();
+                sctx.restore();
+
+                // 2) Onda de Compra / Ritmo Principal del Token
+                sctx.save();
+                sctx.beginPath();
+                for (let x = 0; x <= waveW; x += 3 * dpr) {
+                    const px = waveStartX + x;
+                    const normX = x / waveW;
                     let y = mid;
                     if (cfg.waveKind === "phoenix") {
                         const burst = Math.exp(-Math.pow((normX - 0.52) * 4.5, 2));
-                        y = mid + Math.sin(normX * Math.PI * 4 + t * 1.4) * (sh * 0.22) * (1 + burst * 0.55);
+                        y = mid - Math.abs(Math.sin(normX * Math.PI * 4 + t * 1.6)) * (sh * 0.24) * (1 + burst * 0.45);
                     } else if (cfg.waveKind === "agile") {
-                        y = mid + Math.sin(normX * Math.PI * 7 - t * 2.8) * (sh * 0.24) + Math.cos(normX * Math.PI * 3 + t * 3.4) * (sh * 0.08);
+                        y = mid + Math.sin(normX * Math.PI * 7 - t * 2.8) * (sh * 0.20) + Math.cos(normX * Math.PI * 3 + t * 3.4) * (sh * 0.07);
                     } else if (cfg.waveKind === "vortex") {
                         const mod = 0.65 + 0.35 * Math.sin(normX * Math.PI * 2 - t * 2.2);
-                        y = mid + Math.sin(normX * Math.PI * 10 + t * 3.9) * (sh * 0.23) * mod;
+                        y = mid + Math.sin(normX * Math.PI * 10 + t * 3.9) * (sh * 0.20) * mod;
                     } else {
-                        y = mid + Math.sin(normX * Math.PI * 2.5 + t * 0.85 + idx) * (sh * 0.21);
+                        y = mid + Math.sin(normX * Math.PI * 2.5 + t * 0.9 + idx) * (sh * 0.18);
                     }
-
-                    if (x === 0) sctx.moveTo(x, y);
-                    else sctx.lineTo(x, y);
+                    if (x === 0) sctx.moveTo(px, y);
+                    else sctx.lineTo(px, y);
                 }
-
                 sctx.strokeStyle = cfg.color;
-                sctx.lineWidth = 2.5;
-                sctx.shadowColor = cfg.color;
-                sctx.shadowBlur = 12;
+                sctx.lineWidth = 2.2 * dpr;
                 sctx.stroke();
 
-                sctx.lineTo(sw, sh);
-                sctx.lineTo(0, sh);
+                sctx.lineTo(waveStartX + waveW, sh);
+                sctx.lineTo(waveStartX, sh);
                 sctx.closePath();
-                const g = sctx.createLinearGradient(0, 0, 0, sh);
-                g.addColorStop(0, cfg.rgba);
-                g.addColorStop(1, "transparent");
-                sctx.fillStyle = g;
+                const gBuy = sctx.createLinearGradient(0, 0, 0, sh);
+                gBuy.addColorStop(0, cfg.rgba);
+                gBuy.addColorStop(1, "transparent");
+                sctx.fillStyle = gBuy;
                 sctx.fill();
                 sctx.restore();
             });
@@ -2184,7 +2374,6 @@
                 const rx = Math.min(swFx, shFx) * 0.37;
                 const ry = Math.min(swFx, shFx) * 0.25;
 
-                // Elipse orbital luminosa
                 shrineCtx.save();
                 shrineCtx.strokeStyle = activeColor;
                 shrineCtx.shadowColor = activeColor;
@@ -2196,7 +2385,6 @@
                 shrineCtx.stroke();
                 shrineCtx.restore();
 
-                // Chispas girando alrededor del santuario
                 shrineSparks.forEach(sp => {
                     sp.ang += sp.spd;
                     const px = scx + Math.cos(sp.ang) * (rx * 0.72);
@@ -2212,7 +2400,6 @@
                     shrineCtx.restore();
                 });
 
-                // Posicionar las 4 monedas orbitando en CSS sobre el stage
                 const stageRect = shrineStage.getBoundingClientRect();
                 const domCx = stageRect.width * 0.5;
                 const domCy = stageRect.height * 0.5;
@@ -2232,7 +2419,6 @@
                         coinEl.style.transform = `translate(-50%, -50%) scale(${depthScale.toFixed(3)})`;
                     }
 
-                    // Rayo eléctrico ocasional desde el centro hacia cada moneda
                     if (Math.random() < 0.09) {
                         const cCanvasX = (ox / stageRect.width) * swFx;
                         const cCanvasY = (oy / stageRect.height) * shFx;
